@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Книжная лавка — каталог и аренда книг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">📖</span>
+    <div class="brand-text">
+      <h1>Книжная лавка</h1>
+      <p>каталог&nbsp;&middot;&nbsp;покупка&nbsp;&middot;&nbsp;аренда</p>
+    </div>
+  </div>
+
+  <nav class="mode-switch" role="tablist" aria-label="Режим просмотра">
+    <button class="mode-btn active" data-mode="user" role="tab" aria-selected="true">Каталог</button>
+    <button class="mode-btn" data-mode="admin" role="tab" aria-selected="false">
+      Панель администратора
+      <span class="reminder-badge" id="reminderBadge" hidden>0</span>
+    </button>
+  </nav>
+
+  <div class="user-chip">
+    <label for="currentUser">Вы вошли как</label>
+    <input id="currentUser" type="text" value="Гость" maxlength="24">
+  </div>
+</header>
+
+<!-- ==================== USER VIEW ==================== -->
+<main id="userView" class="view">
+
+  <section class="toolbar card-catalog">
+    <div class="drawer-tab">
+      <label>Категория</label>
+      <select id="filterCategory"><option value="all">Все категории</option></select>
+    </div>
+    <div class="drawer-tab">
+      <label>Автор</label>
+      <select id="filterAuthor"><option value="all">Все авторы</option></select>
+    </div>
+    <div class="drawer-tab">
+      <label>Сортировать по году</label>
+      <select id="sortYear">
+        <option value="none">Без сортировки</option>
+        <option value="asc">Сначала старые</option>
+        <option value="desc">Сначала новые</option>
+      </select>
+    </div>
+    <div class="drawer-tab search-tab">
+      <label>Поиск</label>
+      <input id="searchBox" type="text" placeholder="Название или автор…">
+    </div>
+  </section>
+
+  <section id="shelf" class="shelf" aria-live="polite"></section>
+
+  <section class="rentals-panel">
+    <h2>Мои аренды</h2>
+    <div id="myRentals" class="rentals-list"></div>
+  </section>
+</main>
+
+<!-- ==================== ADMIN VIEW ==================== -->
+<main id="adminView" class="view" hidden>
+
+  <section class="admin-toolbar">
+    <h2>Управление книгами</h2>
+    <button id="addBookBtn" class="btn primary">+ Добавить книгу</button>
+  </section>
+
+  <div class="table-wrap">
+    <table class="admin-table" id="adminTable">
+      <thead>
+        <tr>
+          <th>Обложка</th>
+          <th>Название</th>
+          <th>Автор</th>
+          <th>Год</th>
+          <th>Категория</th>
+          <th>Цена, ₽</th>
+          <th>Статус</th>
+          <th>В наличии</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="adminTableBody"></tbody>
+    </table>
+  </div>
+
+  <section class="reminders-section">
+    <h2>Напоминания об окончании аренды <span class="hint">(проверка выполняется автоматически)</span></h2>
+    <div id="remindersList" class="reminders-list"></div>
+  </section>
+</main>
+
+<!-- ==================== MODALS ==================== -->
+<div id="modalRoot" class="modal-root" hidden>
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
